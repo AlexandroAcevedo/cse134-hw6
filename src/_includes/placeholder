@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ description or 'Selected software and design projects by Alexandro Acevedo, a UC San Diego computer science student.' | escape }}">
+  <title>{{ title | escape }} | Alexandro Acevedo</title>
+  <link rel="icon" href="{{ '/assets/favicon.svg' | url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
+  <script src="{{ '/assets/theme.js' | url }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="{{ '/' | url }}"><span aria-hidden="true">AA</span> Alexandro Acevedo</a>
+    <nav aria-label="Main">
+      {% for item in navigation %}
+      <a href="{{ item.url | url }}"{% if page.url == item.url %} aria-current="page"{% elif item.url == '/projects/' and project %} aria-current="location"{% endif %}>{{ item.label }}</a>
+      {% endfor %}
+    </nav>
+    <button type="button" id="theme-toggle" class="secondary" hidden>Switch theme</button>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    {{ content | safe }}
+  </main>
+  {% include "footer.njk" %}
+</body>
+</html>
+
+<section class="history" aria-labelledby="history-title">
+  <p class="eyebrow">Live GitHub data · Homework 5</p>
+  <h2 id="history-title">How the previous build evolved</h2>
+  <p>See what changed in the HW5 portfolio before this capstone. If the live list is unavailable or JavaScript is off, the GitHub link works on its own.</p>
+  <p><a href="https://github.com/AlexandroAcevedo/cse134-hw5/commits/main/">Browse the full HW5 source history on GitHub</a></p>
+  <p id="history-options" hidden>
+    <label for="history-count">Show</label>
+    <select id="history-count" aria-controls="hw5-history">
+      <option value="1">Latest change</option>
+      <option value="3">Latest 3 changes</option>
+    </select>
+  </p>
+  <build-history id="hw5-history" count="1"></build-history>
+  <template id="history-template">
+    <link rel="stylesheet" href="{{ '/assets/history.css' | url }}">
+    <p role="status"></p>
+    <ol hidden></ol>
+    <button type="button">Load recent changes</button>
+  </template>
+  <script type="module" src="{{ '/assets/build-history.js' | url }}"></script>
+</section>
+
+<footer class="site-footer">
+  <p>Alexandro Acevedo · Built with Eleventy for CSE 134B</p>
+  <a href="https://github.com/AlexandroAcevedo">GitHub profile</a>
+</footer>
+
+<ul class="project-grid">
+  {% for entry in projects %}{% if not featured or loop.index <= 3 %}
+  <li class="card">
+    <p class="eyebrow">{{ entry.context | escape }}</p>
+    <h3><a href="{{ ('/projects/' + entry.slug + '/') | url }}">{{ entry.title | escape }}</a></h3>
+    <p>{{ entry.summary | escape }}</p>
+  </li>
+  {% endif %}{% endfor %}
+</ul>
