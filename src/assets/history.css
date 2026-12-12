@@ -1,0 +1,16 @@
+:host { display: block; color: var(--text); }
+[hidden] { display: none; }
+p:empty { margin: 0; }
+p { margin: .75rem 0; color: var(--muted); }
+ol { margin: 1rem 0; padding-inline-start: 1.5rem; }
+li { margin-block: .45rem; overflow-wrap: anywhere; }
+a { color: var(--link); text-underline-offset: .2em; }
+time { color: var(--muted); }
+button {
+  min-height: 2.75rem; padding: .52rem .95rem; border-radius: .6rem;
+  font: inherit; font-weight: 700; border: 1px solid var(--border);
+  color: var(--text); background: var(--surface); cursor: pointer;
+}
+button:hover { border-color: var(--link); }
+button[aria-disabled] { cursor: wait; }
+:is(button,a):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
