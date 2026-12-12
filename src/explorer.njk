@@ -1,0 +1,46 @@
+---
+layout: base.njk
+title: Project Explorer
+description: Filter Alexandro’s portfolio case studies by topic and project type.
+permalink: /projects/explorer/index.html
+---
+<link rel="stylesheet" href="{{ '/assets/explorer.css' | url }}">
+<a class="back-link" href="{{ '/projects/' | url }}">← All projects</a>
+<header class="explorer-header">
+  <p class="eyebrow">Find a case study</p>
+  <h1>Project Explorer</h1>
+  <p class="lede">Look for a skill you’re interested in, or narrow the list to coursework or personal projects.</p>
+</header>
+<section class="explorer-filters" id="explorer-filters" aria-labelledby="filters-title" hidden>
+  <h2 id="filters-title">Choose filters</h2>
+  <form id="project-filters" action="{{ '/projects/explorer/' | url }}" method="get">
+    <label for="project-topic">Topic</label>
+    <select name="topic" id="project-topic">
+      <option value="all">All topics</option>
+      <option value="design">Interaction design</option>
+      <option value="frontend">Front-end development</option>
+      <option value="automation">Automation</option>
+      <option value="analytics">Web analytics</option>
+    </select>
+    <label for="project-type">Project type</label>
+    <select name="type" id="project-type">
+      <option value="all">All types</option>
+      <option value="coursework">Coursework</option>
+      <option value="personal">Personal project</option>
+    </select>
+    <button type="submit" class="primary">Show results</button>
+  </form>
+  <p class="explorer-note">Only the two selected categories are sent to the course API. No sign-in or personal information is needed.</p>
+</section>
+<p id="explorer-fallback">Interactive filters need JavaScript. All case studies are still available below.</p>
+<p id="explorer-status" role="status"></p>
+<section aria-labelledby="explorer-results-title">
+  <h2 id="explorer-results-title" tabindex="-1">All case studies</h2>
+  <p id="explorer-summary" hidden></p>
+  <p id="explorer-empty" hidden>No projects match these filters. Edit your filters to try a broader search.</p>
+  <button id="edit-filters" type="button" hidden>Edit filters</button>
+  <p class="explorer-note" id="explorer-share" hidden>Copy the address in your browser to share this filtered view.</p>
+  {% set explorer = true %}
+  {% include "project-list.njk" %}
+</section>
+<script type="module" src="{{ '/assets/explorer.js' | url }}"></script>
