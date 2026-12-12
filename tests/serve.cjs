@@ -2,7 +2,7 @@ const { createServer } = require("node:http");
 const { readFile, stat } = require("node:fs/promises");
 const { resolve, extname, sep } = require("node:path");
 const base = resolve("_site");
-const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".json": "application/json" };
+const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".webp": "image/webp", ".json": "application/json" };
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost");
