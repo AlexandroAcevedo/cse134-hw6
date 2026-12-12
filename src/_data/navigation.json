@@ -1,0 +1,7 @@
+[
+  {"label": "Home", "url": "/"},
+  {"label": "Projects", "url": "/projects/"},
+  {"label": "About", "url": "/about/"},
+  {"label": "Experience", "url": "/experience/"},
+  {"label": "Contact", "url": "/contact/"}
+]

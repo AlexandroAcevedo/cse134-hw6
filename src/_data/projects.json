@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "triton-table",
+    "title": "Triton Table",
+    "context": "CSE 170 · Interaction design",
+    "summary": "A campus dining prototype that helps UC San Diego students decide where and what to eat.",
+    "challenge": "A student choosing lunch around Price Center needs more than a list of locations. They want to know what a spot serves, whether it fits their preferences, and whether it is worth the walk.",
+    "approach": "Our needfinding compared Sundry, FAN-FAN, and Shōwa Ramen. We turned those observations into a prototype that puts dining spots and their details in one place. The project moved from scenarios and information architecture to a working prototype and a user-study plan.",
+    "reflection": "I learned to test whether someone could find the information they needed, rather than whether they liked how a screen looked. For a next round, I would give participants a specific lunch-finding task and observe where they pause before offering any help.",
+    "skills": [
+      "Needfinding",
+      "Prototyping",
+      "Usability testing"
+    ]
+  },
+  {
+    "slug": "wilds-bot",
+    "title": "Wilds Bot",
+    "context": "Personal project · Python",
+    "summary": "A Discord bot that helps game organizers calculate rewards and track roleplay sessions.",
+    "challenge": "Game organizers were tracking rewards and roleplay time by hand. A useful bot had to handle rule changes and simple mistakes without confusing people in the channel.",
+    "approach": "I separated quest rewards from the roleplay tracker so changing one rule would not change the other system. The tracker keeps sessions separate by channel, accounts for players joining late, and asks the host to confirm before submitting a result.",
+    "reflection": "I treated late joins, pauses, and inactive sessions as separate cases. Testing those states was more useful than testing only a session where everyone joined at the same time.",
+    "skills": [
+      "Python",
+      "State management",
+      "Discord"
+    ]
+  },
+  {
+    "slug": "portfolio-capstone",
+    "title": "Portfolio Capstone",
+    "context": "CSE 134B · Front-end development",
+    "summary": "A portfolio built from shared layouts and structured content, with a live view of the previous build’s source history.",
+    "challenge": "My earlier portfolio had repeated navigation and page structure. A visitor looking at my projects should not have to sift through unrelated lab demos or depend on JavaScript just to open a case study.",
+    "approach": "I migrated the HW5 Eleventy exercise to the root of the project. This build uses one project data file and one detail template. The GitHub component on this page shows how the earlier portfolio evolved, while this case study and its source link are available without JavaScript.",
+    "reflection": "I kept the site's core content independent of GitHub. That makes the portfolio useful whether the API is working, rate-limited, or unreachable.",
+    "skills": [
+      "Eleventy",
+      "Semantic HTML",
+      "Web Components"
+    ],
+    "history": true
+  },
+  {
+    "slug": "web-analytics",
+    "title": "Web Analytics Platform",
+    "context": "CSE 135 · Web analytics",
+    "summary": "A coursework project that collected site activity and surfaced it through administrative reports.",
+    "challenge": "Raw activity records are hard to interpret on their own. The goal was to connect collection and reporting so a reviewer could read what the site had recorded.",
+    "approach": "The project combined hosted pages, analytics collection, database-backed data and an administrative reporting interface. I worked across the site and server pieces rather than treating the reporting screens in isolation.",
+    "reflection": "This project gave me a clearer picture of what happens between a browser action and the report that summarizes it.",
+    "skills": [
+      "Web hosting",
+      "Databases",
+      "Reporting"
+    ]
+  }
+]
