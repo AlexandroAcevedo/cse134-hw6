@@ -1,0 +1,36 @@
+<section class="showcase" id="showcase" aria-labelledby="showcase-title">
+  <p class="eyebrow">Interactive mock-up · Sample data</p>
+  <h2 id="showcase-title">Wilds Bot showcase</h2>
+  <p>Wilds Bot helps tabletop game organizers preview quest rewards and track roleplay time in Discord. This example runs entirely on the portfolio page; it never connects to Discord or awards anything.</p>
+
+  <section class="reward-preview" aria-labelledby="reward-title">
+    <header>
+      <p class="eyebrow">Wilds Bot · Quest Reward Builder</p>
+      <h3 id="reward-title">Lanterns in the Mist</h3>
+      <p>Preview the maximum payout for one character.</p>
+    </header>
+    <fieldset id="quest-controls" hidden>
+      <legend>Try the reward settings</legend>
+      <label for="quest-level">Character level</label>
+      <select id="quest-level">
+        <option>1</option><option>3</option><option selected>5</option><option>10</option><option>15</option><option>20</option>
+      </select>
+      <label class="reward-checkbox"><input type="checkbox" id="double-rewards"> Double Rewards Weekend</label>
+    </fieldset>
+    <p id="reward-context">Level 5 · Standard rewards</p>
+    <dl class="reward-totals">
+      <dt>Player XP</dt><dd id="quest-xp">1,000 XP</dd>
+      <dt>Player gold</dt><dd id="quest-gp">200 GP</dd>
+      <dt>Game master</dt><dd id="quest-stars">1 star</dd>
+    </dl>
+    <p class="visually-hidden" id="reward-announcement" role="status"></p>
+  </section>
+
+  <h3 class="showcase-subtitle">How the roleplay tracker works</h3>
+  <ol class="showcase-steps">
+    <li><strong>Start in a channel.</strong> The bot pins a control message and keeps the timer separate from other channels.</li>
+    <li><strong>Track active time.</strong> Late arrivals get their own join time. The host can pause or resume, and inactivity stops the clock from accumulating time.</li>
+    <li><strong>Review before posting.</strong> The host confirms the session before a reward summary goes to the rewards channel.</li>
+  </ol>
+  <script type="module" src="{{ '/assets/showcases/wilds-rewards.js' | url }}"></script>
+</section>
