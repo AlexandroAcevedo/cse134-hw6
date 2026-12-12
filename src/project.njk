@@ -18,7 +18,12 @@ permalink: "/projects/{{ project.slug }}/index.html"
     <ul class="tags" aria-label="Skills">
       {% for skill in project.skills %}<li>{{ skill | escape }}</li>{% endfor %}
     </ul>
+    {% if project.slug == "triton-table" or project.slug == "wilds-bot" %}
+    <p class="showcase-jump"><a href="#showcase">Jump to the showcase</a></p>
+    {% endif %}
   </header>
+  {% if project.slug == "triton-table" %}{% include "showcase-triton.njk" %}{% endif %}
+  {% if project.slug == "wilds-bot" %}{% include "showcase-wilds.njk" %}{% endif %}
   <section>
     <h2>The challenge</h2>
     <p>{{ project.challenge | escape }}</p>
