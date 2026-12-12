@@ -1,0 +1,9 @@
+<ul class="project-grid">
+  {% for entry in projects %}{% if not featured or loop.index <= 3 %}
+  <li class="card">
+    <p class="eyebrow">{{ entry.context | escape }}</p>
+    <h3><a href="{{ ('/projects/' + entry.slug + '/') | url }}">{{ entry.title | escape }}</a></h3>
+    <p>{{ entry.summary | escape }}</p>
+  </li>
+  {% endif %}{% endfor %}
+</ul>

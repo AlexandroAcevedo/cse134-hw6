@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ description or 'Selected software and design projects by Alexandro Acevedo, a UC San Diego computer science student.' | escape }}">
+  <title>{{ title | escape }} | Alexandro Acevedo</title>
+  <link rel="icon" href="{{ '/assets/favicon.svg' | url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
+  <script src="{{ '/assets/theme.js' | url }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="{{ '/' | url }}"><span aria-hidden="true">AA</span> Alexandro Acevedo</a>
+    <nav aria-label="Main">
+      {% for item in navigation %}
+      <a href="{{ item.url | url }}"{% if page.url == item.url %} aria-current="page"{% elif item.url == '/projects/' and project %} aria-current="location"{% endif %}>{{ item.label }}</a>
+      {% endfor %}
+    </nav>
+    <button type="button" id="theme-toggle" class="secondary" hidden>Switch theme</button>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    {{ content | safe }}
+  </main>
+  {% include "footer.njk" %}
+</body>
+</html>

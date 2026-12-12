@@ -1,0 +1,21 @@
+<section class="history" aria-labelledby="history-title">
+  <p class="eyebrow">Live GitHub data · Homework 5</p>
+  <h2 id="history-title">How the previous build evolved</h2>
+  <p>See what changed in the HW5 portfolio before this capstone. If the live list is unavailable or JavaScript is off, the GitHub link works on its own.</p>
+  <p><a href="https://github.com/AlexandroAcevedo/cse134-hw5/commits/main/">Browse the full HW5 source history on GitHub</a></p>
+  <p id="history-options" hidden>
+    <label for="history-count">Show</label>
+    <select id="history-count" aria-controls="hw5-history">
+      <option value="1">Latest change</option>
+      <option value="3">Latest 3 changes</option>
+    </select>
+  </p>
+  <build-history id="hw5-history" count="1"></build-history>
+  <template id="history-template">
+    <link rel="stylesheet" href="{{ '/assets/history.css' | url }}">
+    <p role="status"></p>
+    <ol hidden></ol>
+    <button type="button">Load recent changes</button>
+  </template>
+  <script type="module" src="{{ '/assets/build-history.js' | url }}"></script>
+</section>
