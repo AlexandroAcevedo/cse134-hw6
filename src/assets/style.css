@@ -163,3 +163,56 @@ button, select { cursor: pointer; }
   .site-header nav a { padding-inline: .39rem; }
   .mascot figcaption { min-height: 2.8rem; }
 }
+
+/* Project showcases share the portfolio theme and stay readable without JavaScript. */
+.showcase {
+  padding: clamp(1rem, 4vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.15rem;
+}
+.showcase-jump { margin: 1rem 0 0; }
+.showcase-grid {
+  list-style: none; display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  padding: 0; margin: 1rem 0;
+}
+.showcase-frame {
+  display: grid; align-content: start;
+  margin: 0; padding: .65rem;
+  border: 1px solid var(--border); border-radius: .85rem;
+  background: var(--bg);
+}
+.showcase-frame a { display: block; }
+.showcase-frame img { width: 100%; border: 1px solid var(--border); border-radius: .4rem; }
+.showcase-frame figcaption { padding: .65rem .2rem .2rem; color: var(--muted); }
+.showcase-details summary { min-height: 2.75rem; padding-block: .45rem; cursor: pointer; color: var(--link); font-weight: 700; }
+.showcase-details summary:hover { text-decoration: underline; }
+.showcase :is(summary, input):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.reward-preview {
+  padding: clamp(.85rem, 4vw, 1.6rem);
+  border: 1px solid var(--border); border-inline-start: .35rem solid var(--link);
+  border-radius: .85rem; background: var(--hero);
+}
+.reward-preview header p:last-child { margin-bottom: .75rem; }
+.reward-preview fieldset {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .85rem;
+  min-inline-size: 0; margin: 0 0 1rem; padding: .65rem .8rem;
+  border: 1px solid var(--border); border-radius: .6rem;
+}
+.reward-preview legend { font-weight: 700; padding-inline: .35rem; }
+.reward-checkbox { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; }
+.reward-checkbox input { inline-size: 1.2rem; block-size: 1.2rem; accent-color: var(--link); }
+#reward-context { color: var(--muted); font-weight: 700; }
+.reward-totals {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: .4rem .8rem; padding-top: .6rem; border-top: 1px solid var(--border); margin-bottom: 0;
+}
+.reward-totals dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+.showcase-subtitle { margin-top: 1.5rem; }
+.showcase-steps { padding-inline-start: 1.35rem; margin-bottom: 0; }
+.showcase-steps li { margin-top: .45rem; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
