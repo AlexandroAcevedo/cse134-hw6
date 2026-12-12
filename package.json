@@ -1,0 +1,21 @@
+{
+  "name": "cse134b-portfolio-capstone",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "eleventy",
+    "preview": "eleventy --serve",
+    "test": "node --test tests/build.test.cjs",
+    "test:browser": "playwright test",
+    "test:rebuild": "node tests/rebuild.cjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.2",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "html-validate": "11.28.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
