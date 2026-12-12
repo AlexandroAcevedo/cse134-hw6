@@ -1,0 +1,31 @@
+---
+layout: base.njk
+title: Home
+---
+<section class="hero" aria-labelledby="intro">
+  <header>
+    <p class="eyebrow">UC San Diego · Computer Science</p>
+    <h1 id="intro">Hi, I’m Alexandro.</h1>
+    <p class="lede">I build websites, prototypes, and small tools that make everyday tasks easier.</p>
+    <p>My work spans campus dining research, Discord automation, and accessible front-end development.</p>
+    <p class="actions">
+      <a class="primary" href="{{ '/projects/' | url }}">Browse projects</a>
+      <a href="{{ '/about/' | url }}">More about me</a>
+    </p>
+  </header>
+  <figure class="mascot">
+    <img src="{{ '/assets/kurimanju.jpg' | url }}" width="736" height="736" alt="Kurimanju, a round Chiikawa character holding a foamy beer">
+    <button class="mascot-mug" type="button" hidden aria-label="Tap Kurimanju’s mug"></button>
+    <figcaption>
+      <span class="mascot-hint">Kurimanju · Chiikawa</span>
+      <span class="mascot-feedback" role="status"></span>
+    </figcaption>
+  </figure>
+  <script type="module" src="{{ '/assets/mascot.js' | url }}"></script>
+</section>
+<section aria-labelledby="selected">
+  <p class="eyebrow">Things I’ve built</p>
+  <h2 id="selected">Selected work</h2>
+  {% set featured = true %}
+  {% include "project-list.njk" %}
+</section>

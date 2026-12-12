@@ -1,0 +1,35 @@
+---
+layout: base.njk
+pagination:
+  data: projects
+  size: 1
+  alias: project
+eleventyComputed:
+  title: "{{ project.title }}"
+  description: "{{ project.summary }}"
+permalink: "/projects/{{ project.slug }}/index.html"
+---
+<a class="back-link" href="{{ '/projects/' | url }}">← All projects</a>
+<article class="case-study">
+  <header>
+    <p class="eyebrow">{{ project.context | escape }}</p>
+    <h1>{{ project.title | escape }}</h1>
+    <p class="lede">{{ project.summary | escape }}</p>
+    <ul class="tags" aria-label="Skills">
+      {% for skill in project.skills %}<li>{{ skill | escape }}</li>{% endfor %}
+    </ul>
+  </header>
+  <section>
+    <h2>The challenge</h2>
+    <p>{{ project.challenge | escape }}</p>
+  </section>
+  <section>
+    <h2>What I built</h2>
+    <p>{{ project.approach | escape }}</p>
+  </section>
+  <section>
+    <h2>What I learned</h2>
+    <p>{{ project.reflection | escape }}</p>
+  </section>
+  {% if project.history %}{% include "build-history.njk" %}{% endif %}
+</article>
